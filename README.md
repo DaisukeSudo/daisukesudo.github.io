@@ -12,6 +12,7 @@ Web 3D / WebAR / 物理シミュレーション などの入門記事リンク�
 
 | | 記事 | Demo | Sources |
 |---|---|---|---|
+| WebGPU | — | — | [samples/webgpu](./site/samples/webgpu/) |
 | Cannon.js | [Cannon.js の世界へようこそ！](https://qiita.com/dsudo/items/66f41ef514344afeec4e) | [Dusk Drive](https://daisukesudo.github.io/samples/cannonjs/demo/) | [samples/cannonjs](./site/samples/cannonjs/) |
 | AR.js | [AR.js の世界へようこそ！](https://qiita.com/dsudo/items/58718e9e3c870e6b92e6) | [Holo Foxes](https://daisukesudo.github.io/samples/arjs/demo/) | [samples/arjs](./site/samples/arjs/) |
 | Three.js | [Three.js の世界へようこそ！](https://qiita.com/dsudo/items/42da9c7f45ed6147395e) | [Neon Cube](https://daisukesudo.github.io/samples/threejs/demo/) | [samples/threejs](./site/samples/threejs/) |
@@ -25,7 +26,7 @@ Web 3D / WebAR / 物理シミュレーション などの入門記事リンク�
 ## 構成
 
 - `site/` — 公開するファイル一式。`main` に push すると GitHub Actions で GitHub Pages にデプロイされます。
-  - `samples/{cannonjs,arjs,threejs}/` — 記事のサンプル（`step*/`）とデモ（`demo/`）
+  - `samples/{webgpu,cannonjs,arjs,threejs}/` — 記事のサンプル（`step*/`）とデモ（`demo/`）
 - ビルドは不要です。ライブラリは CDN から読み込んでいます。
 
 ## ローカルで見る
