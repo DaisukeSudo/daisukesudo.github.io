@@ -215,11 +215,16 @@ const groundMat = new THREE.MeshStandardMaterial({ map: createGroundTexture(), c
   scene.add(mesh);
 
   // invisible walls keep everything inside the dunes
+  // (static bodies: pass the transform to the constructor, since the AABB is
+  // computed when the shape is added and never refreshed afterwards)
   [[WALL, 0, 0], [-WALL, 0, 0], [0, WALL, Math.PI / 2], [0, -WALL, Math.PI / 2]].forEach(([x, z, rot]) => {
-    const wall = new CANNON.Body({ mass: 0, material: groundMaterial, shape: new CANNON.Box(new CANNON.Vec3(1, 60, WALL)) });
-    wall.position.set(x, 30, z);
-    wall.quaternion.setFromEuler(0, rot, 0);
-    world.addBody(wall);
+    world.addBody(new CANNON.Body({
+      mass: 0,
+      material: groundMaterial,
+      shape: new CANNON.Box(new CANNON.Vec3(1, 60, WALL)),
+      position: new CANNON.Vec3(x, 30, z),
+      quaternion: new CANNON.Quaternion().setFromEuler(0, rot, 0),
+    }));
   });
 
   // visual ground beyond the heightfield
@@ -236,9 +241,13 @@ const groundMat = new THREE.MeshStandardMaterial({ map: createGroundTexture(), c
 // ramp
 {
   const size = new CANNON.Vec3(5, 0.3, 3.5);
-  const body = new CANNON.Body({ mass: 0, material: groundMaterial, shape: new CANNON.Box(size) });
-  body.position.set(-30, 0.9, 16);
-  body.quaternion.setFromEuler(0, 0, -0.24);
+  const body = new CANNON.Body({
+    mass: 0,
+    material: groundMaterial,
+    shape: new CANNON.Box(size),
+    position: new CANNON.Vec3(-30, 0.9, 16),
+    quaternion: new CANNON.Quaternion().setFromEuler(0, 0, -0.24),
+  });
   world.addBody(body);
   const mesh = new THREE.Mesh(
     new RoundedBoxGeometry(size.x * 2, size.y * 2, size.z * 2, 2, 0.1),
@@ -262,6 +271,18 @@ const boxMats = [0xd9c8bc, 0xcbb5aa, 0xe6d6c8].map(
 const ballGeometry = new THREE.SphereGeometry(0.7, 32, 16);
 const ballMat = new THREE.MeshStandardMaterial({ color: 0xe8dcd4, roughness: 0.25, metalness: 0.3 });
 
+// place the mesh at the body right away: otherwise a mesh created after the
+// per-frame sync is rendered once at the origin
+const addDynamic = (body, mesh) => {
+  mesh.position.copy(body.position);
+  mesh.quaternion.copy(body.quaternion);
+  mesh.castShadow = mesh.receiveShadow = true;
+  scene.add(mesh);
+  const item = { body, mesh };
+  dynamics.push(item);
+  return item;
+};
+
 const addBox = (position, { asleep = false } = {}) => {
   const body = new CANNON.Body({
     mass: 8,
@@ -273,12 +294,7 @@ const addBox = (position, { asleep = false } = {}) => {
   });
   world.addBody(body);
   if (asleep) body.sleep();
-  const mesh = new THREE.Mesh(boxGeometry, boxMats[Math.floor(Math.random() * boxMats.length)]);
-  mesh.castShadow = mesh.receiveShadow = true;
-  scene.add(mesh);
-  const item = { body, mesh };
-  dynamics.push(item);
-  return item;
+  return addDynamic(body, new THREE.Mesh(boxGeometry, boxMats[Math.floor(Math.random() * boxMats.length)]));
 };
 
 const addBall = (position) => {
@@ -291,12 +307,7 @@ const addBall = (position) => {
     angularDamping: 0.2,
   });
   world.addBody(body);
-  const mesh = new THREE.Mesh(ballGeometry, ballMat);
-  mesh.castShadow = mesh.receiveShadow = true;
-  scene.add(mesh);
-  const item = { body, mesh };
-  dynamics.push(item);
-  return item;
+  return addDynamic(body, new THREE.Mesh(ballGeometry, ballMat));
 };
 
 // pyramid walls facing the start position
@@ -689,6 +700,7 @@ const driveVehicle = (dt, speed) => {
   const forwardSpeed = -chassisBody.vectorToLocalFrame(chassisBody.velocity).x;
   const maxForce = input.boost ? 1800 : 1100;
   const topSpeed = input.boost ? 36 : 24; // m/s
+  const reverseTopSpeed = 14.4; // m/s
   let engine = 0;
   let brake = 0;
 
@@ -696,7 +708,7 @@ const driveVehicle = (dt, speed) => {
   if (input.down) {
     // brake first, then reverse
     if (forwardSpeed > 1) brake = 10;
-    else engine = maxForce * 0.6;
+    else engine = maxForce * 0.6 * Math.max(0, 1 - Math.max(-forwardSpeed, 0) / reverseTopSpeed);
   }
   if (input.brake) brake = 14;
   if (!input.up && !input.down && !input.brake) brake = 1.2;
