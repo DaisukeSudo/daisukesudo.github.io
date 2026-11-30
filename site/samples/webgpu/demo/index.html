@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tide Pool — WebGPU Demo</title>
+  <meta name="description" content="潮だまりに落ちた花びらや葉から、水底の群落が育つ。触れると光が枝を伝って走る。WebGPU の compute shader で反応拡散と波を計算したデモ。">
+  <meta name="theme-color" content="#03060d">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="../../demo.css">
+  <style>
+    body {
+      background: #03060d;
+    }
+
+    .hud-bottom {
+      flex-wrap: wrap;
+    }
+
+    .hud-actions {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .hud-actions .chip {
+      padding: 8px 14px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+    }
+
+    .hud-actions .chip--icon {
+      margin-left: 4px;
+      padding: 8px 11px;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .hud-actions .chip[aria-pressed="true"] {
+      border-color: transparent;
+      background: var(--hud-text);
+      color: #0c0e12;
+      font-weight: 500;
+    }
+
+    .notice {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .notice[hidden] {
+      display: none;
+    }
+
+    .notice .panel {
+      max-width: 420px;
+      color: var(--hud-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas class="stage" aria-label="潮だまり。なぞると水底に群落が育ち、群落に触れると光が走る"></canvas>
+
+  <header class="hud hud-top">
+    <div class="panel">
+      <a class="hud-back" href="../../../">← Works</a>
+      <h1 class="hud-title">Tide Pool</h1>
+      <p class="hud-sub">WebGPU · Compute Shader · Gray-Scott</p>
+    </div>
+    <nav class="hud-nav" aria-label="サンプル">
+      <p class="hud-nav-row">
+        <span class="hud-nav-label">Steps</span>
+        <a class="chip" aria-current="page" href="./">Demo</a>
+        <a class="chip" href="../step1/">1</a>
+        <a class="chip" href="../step2/">2</a>
+        <a class="chip" href="../step3/">3</a>
+      </p>
+      <p class="hud-nav-row">
+        <a class="chip" href="https://github.com/DaisukeSudo/daisukesudo.github.io/tree/main/site/samples/webgpu/demo">Source</a>
+      </p>
+    </nav>
+  </header>
+
+  <div class="notice" hidden>
+    <p class="panel" data-notice></p>
+  </div>
+
+  <footer class="hud hud-bottom">
+    <p class="hud-help">
+      <span class="only-mouse">ドラッグで水面をなぞると種が残り、群落をなぞると光が走ります。</span>
+      <span class="only-touch">水面をなぞると種が残り、群落をなぞると光が走ります。</span>
+    </p>
+    <div class="hud-actions" role="group" aria-label="シーン">
+      <button type="button" class="chip" data-scene="dawn" aria-pressed="false">朝焼け</button>
+      <button type="button" class="chip" data-scene="dusk" aria-pressed="true">夕焼け</button>
+      <button type="button" class="chip" data-scene="night" aria-pressed="false">夜の雨</button>
+      <button type="button" class="chip chip--icon" data-action="wash" aria-label="満ち潮で水底をリセット" title="満ち潮で水底をリセット">↺</button>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
