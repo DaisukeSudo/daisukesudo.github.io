@@ -12,7 +12,7 @@ Web 3D / WebAR / 物理シミュレーション などの入門記事リンク�
 
 | | 記事 | Demo | Sources |
 |---|---|---|---|
-| WebGPU | — | [Tide Pool](https://daisukesudo.github.io/samples/webgpu/demo/) | [samples/webgpu](./site/samples/webgpu/) |
+| WebGPU | [WebGPU の世界へようこそ！](https://qiita.com/dsudo/items/c92baa56642def4172a1) | [Tide Pool](https://daisukesudo.github.io/samples/webgpu/demo/) | [samples/webgpu](./site/samples/webgpu/) |
 | Cannon.js | [Cannon.js の世界へようこそ！](https://qiita.com/dsudo/items/66f41ef514344afeec4e) | [Dusk Drive](https://daisukesudo.github.io/samples/cannonjs/demo/) | [samples/cannonjs](./site/samples/cannonjs/) |
 | AR.js | [AR.js の世界へようこそ！](https://qiita.com/dsudo/items/58718e9e3c870e6b92e6) | [Holo Foxes](https://daisukesudo.github.io/samples/arjs/demo/) | [samples/arjs](./site/samples/arjs/) |
 | Three.js | [Three.js の世界へようこそ！](https://qiita.com/dsudo/items/42da9c7f45ed6147395e) | [Neon Cube](https://daisukesudo.github.io/samples/threejs/demo/) | [samples/threejs](./site/samples/threejs/) |

@@ -1,6 +1,7 @@
 # WebGPU の世界へようこそ！
 
-WebGPU の compute shader で反応拡散系（Gray-Scott モデル）を計算し、生き物の模様のようなパターンを育てるサンプルです。
+Qiita 記事「[WebGPU の世界へようこそ！ ３歩でわかる お手軽 反応拡散シミュレーション](https://qiita.com/dsudo/items/c92baa56642def4172a1)」のサンプルです。  
+WebGPU の compute shader で反応拡散系（Gray-Scott モデル）を計算し、生き物の模様のようなパターンを育てます。
 
 - [Step1: WebGPU を初期化して、マス目の状態を描く](./step1/)
 - [Step2: compute shader で模様を育てる](./step2/)
