@@ -6,4 +6,4 @@ default:
 
 # site/ をローカルで配信する
 dev port="8080":
-    miniserve site --index index.html --interfaces 127.0.0.1 --port {{port}}
+    -miniserve site --index index.html --interfaces 127.0.0.1 --port {{port}}
